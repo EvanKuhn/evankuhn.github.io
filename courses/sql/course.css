@@ -1,0 +1,92 @@
+/* Styles for the SQL course, scoped to .sqlc so they don't touch the rest of the site.
+   Colors come from the site's variables, so the course follows its light and dark themes. */
+.sqlc {
+  --ok: #2e7d4f;
+  --bad: #b0432f;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+@media (prefers-color-scheme: dark) {
+  .sqlc { --ok: #72c795; --bad: #ee8d78; }
+}
+
+.sqlc-side {
+  width: 250px;
+  flex: none;
+  padding: 16px;
+}
+.sqlc-side h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin: 16px 0 4px;
+}
+.sqlc-side a {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sqlc-side a:hover { background: var(--soft); }
+.sqlc-side a.on { background: var(--soft); color: var(--accent); font-weight: 600; }
+.sqlc-side a.done::after { content: " ✓"; color: var(--ok); }
+
+.sqlc-main { flex: 1; min-width: 0; padding: 24px 28px 32px; }
+.sqlc-main h2 { margin-top: 0; }
+
+.sqlc code, .sqlc pre, .sqlc textarea { font-family: var(--font-mono); font-size: 14px; }
+.sqlc code { background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+.sqlc pre { background: var(--soft); padding: 10px; border-radius: 8px; overflow: auto; }
+.sqlc pre code { padding: 0; }
+.sqlc textarea {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 10px;
+  resize: vertical;
+  tab-size: 2;
+}
+.sqlc button {
+  font: inherit;
+  font-size: 14px;
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  margin: 4px 4px 0 0;
+}
+.sqlc button:hover { background: var(--soft); }
+.sqlc button.p { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.sqlc button.p:hover { filter: brightness(1.1); }
+
+.sqlc .box {
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 18px 0;
+}
+.sqlc .out { overflow: auto; max-height: 340px; margin-top: 8px; }
+.sqlc table { border-collapse: collapse; font-size: 14px; }
+.sqlc td, .sqlc th { border: 1px solid var(--rule); padding: 3px 10px; text-align: left; }
+.sqlc th { background: var(--soft); }
+.sqlc .ok { color: var(--ok); font-weight: 600; }
+.sqlc .bad { color: var(--bad); }
+.sqlc .null, .sqlc .mute { color: var(--muted); }
+.sqlc .warn { border-left: 4px solid var(--bad); padding-left: 10px; }
+.sqlc .top { float: right; }
+
+@media (max-width: 760px) {
+  .sqlc { display: block; }
+  .sqlc-side { width: auto; max-height: 40vh; overflow: auto; margin-bottom: 16px; }
+  .sqlc-main { padding: 18px; }
+}
