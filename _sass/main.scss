@@ -496,6 +496,25 @@ img { max-width: 100%; height: auto; }
   }
 }
 
+// A course on the Courses page: its title and description, with its image to the right
+.course-entry {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 2em 0;
+
+  > div { flex: 1; min-width: 0; }
+  > div > :first-child { margin-top: 0; }
+  > div > :last-child { margin-bottom: 0; }
+  > a { flex: none; width: 220px; }
+  img { display: block; border: 1px solid var(--rule); }
+}
+
+@media (max-width: 600px) {
+  .course-entry { flex-direction: column; align-items: stretch; }
+  .course-entry > a { width: 100%; }
+}
+
 .post-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
