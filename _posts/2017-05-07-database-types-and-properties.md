@@ -101,7 +101,14 @@ The following anomalies can occur on non-normalized databases:
 
 Assume we have a table of employee + office data, with the employee id as the primary key:
 
-![Sample employee database](http://www.essentialsql.com/wp-content/uploads/2014/06/Intro-Insert-Anomaly.png)
+| id | name           | department  | office        | office_address                       |
+|----|----------------|-------------|---------------|--------------------------------------|
+| 1  | Alice Chen     | Engineering | San Francisco | 100 Market St, San Francisco, CA     |
+| 2  | Bob Martinez   | Sales       | Chicago       | 200 Lake Ave, Chicago, IL            |
+| 3  | Carol Johnson  | Engineering | San Francisco | 100 Market St, San Francisco, CA     |
+| 4  | David Kim      | Marketing   | Chicago       | 200 Lake Ave, Chicago, IL            |
+| 5  | Emma Wilson    | Engineering | San Francisco | 100 Market St, San Francisco, CA     |
+| 6  | Frank Okafor   | Sales       | New York      | 300 Broadway, New York, NY           |
 
 **Insert Anomaly:** occurs when we cannot insert some valid information because we do not have all info for a row.  For example, say we want to record a new office location.  We cannot insert that info until we have an employee at that office, since the primary key is the employee id.
 

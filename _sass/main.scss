@@ -454,14 +454,41 @@ img { max-width: 100%; height: auto; }
     p:last-child { margin-bottom: 0; }
   }
 
+  // Block display lets wide tables scroll sideways; fit-content keeps the border around the
+  // columns. Separate borders, not collapsed ones, so the rounded corners show.
   table {
     display: block;
+    width: fit-content;
+    max-width: 100%;
     overflow-x: auto;
-    border-collapse: collapse;
+    // Heavier and darker than the lines between cells, so the table's edge stands out
+    border: 2px solid color-mix(in srgb, var(--muted) 40%, var(--rule));
+    border-radius: 8px;
+    border-collapse: separate;
+    border-spacing: 0;
     font-size: 0.92rem;
   }
-  th, td { padding: 8px 12px; border-bottom: 1px solid var(--rule); text-align: left; }
-  th { font-weight: 600; }
+  th, td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+  }
+  th:last-child, td:last-child { border-right: 0; }
+  tr:last-child td { border-bottom: 0; }
+  th {
+    font-weight: 700;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    border-color: color-mix(in srgb, var(--accent) 24%, var(--surface));
+
+    // A light tint barely shows on a dark page, so use a richer blue
+    @media (prefers-color-scheme: dark) {
+      color: var(--strong);
+      background: color-mix(in srgb, var(--accent) 32%, var(--surface));
+      border-color: color-mix(in srgb, var(--accent) 48%, var(--surface));
+    }
+  }
 
   img { border-radius: 8px; }
 }
