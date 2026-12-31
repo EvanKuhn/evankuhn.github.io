@@ -24,7 +24,9 @@
   margin: 16px 0 4px;
 }
 .sqlc-side a {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   color: var(--ink);
   text-decoration: none;
   padding: 3px 8px;
@@ -34,7 +36,27 @@
 }
 .sqlc-side a:hover { background: var(--soft); }
 .sqlc-side a.on { background: var(--soft); color: var(--accent); font-weight: 600; }
-.sqlc-side a.done::after { content: " ✓"; color: var(--ok); }
+
+/* A circle before each lesson, filled green with a white check once the lesson is complete */
+.sqlc-side a::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+}
+.sqlc-side a.done::before {
+  border-color: var(--ok);
+  background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+/* Dark mode's green is light, so its check is dark */
+@media (prefers-color-scheme: dark) {
+  .sqlc-side a.done::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23171C24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
 
 .sqlc-main { flex: 1; min-width: 0; padding: 24px 28px 32px; }
 .sqlc-main h2 { margin-top: 0; }
